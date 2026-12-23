@@ -15,10 +15,11 @@ module.exports = function (config) {
     posts.filter((p) => p.url !== url)
       .sort((a, b) => (b.data.category === category) - (a.data.category === category))
       .slice(0, 2));
-  return {
+      return {
     dir: { input: "src", output: "_site" },
-    pathPrefix: process.env.PATH_PREFIX || "/",
+    pathPrefix: "/Personality/",
     markdownTemplateEngine: false,
     htmlTemplateEngine: "njk",
   };
 };
+
