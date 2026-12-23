@@ -1,0 +1,11 @@
+---
+layout: base.njk
+title: Contact
+description: Contact Bonal.
+---
+<header class="page"><p class="meta">Contact</p><h1>Get in touch.</h1></header>
+<dl class="skillrows">
+  <div><dt>GitHub</dt><dd><a href="{{ site.github }}">{{ site.github | replace("https://", "") }}</a></dd></div>
+  <div><dt>LinkedIn</dt><dd>{% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn profile</a>{% else %}<span class="placeholder">[Placeholder: LinkedIn]</span>{% endif %}</dd></div>
+  <div><dt>Email</dt><dd>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}<span class="placeholder">[Placeholder: professional email]</span>{% endif %}</dd></div>
+</dl>

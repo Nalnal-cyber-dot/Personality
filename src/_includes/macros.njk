@@ -1,0 +1,31 @@
+{% macro projectList(items, level) %}
+<ol class="projects">
+  {% for p in items %}
+  <li class="reveal">
+    <a href="/projects/{{ p.slug }}/">
+      <span class="num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+      <span class="body">
+        <span class="ptitle" role="heading" aria-level="{{ level }}">{{ p.title }}</span>
+        <span class="muted">{{ p.summary }}</span>
+        {% if p.technologies.length %}<span class="tags">{% for t in p.technologies %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}
+      </span>
+      <span class="status">{{ p.status }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro postList(posts) %}
+<ul class="posts">
+  {% for p in posts %}
+  <li class="reveal">
+    <p class="meta"><time datetime="{{ p.date | iso }}">{{ p.date | readable }}</time> · {{ p.data.category }}</p>
+    <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+    <p class="muted">{{ p.data.summary }}</p>
+  </li>
+  {% else %}
+  <li class="muted">No posts yet.</li>
+  {% endfor %}
+</ul>
+{% endmacro %}

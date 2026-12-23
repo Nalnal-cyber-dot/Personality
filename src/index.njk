@@ -1,0 +1,45 @@
+---
+layout: base.njk
+---
+{% from "macros.njk" import projectList, postList %}
+<section class="hero">
+  <div>
+    <p class="meta">{{ site.role }}</p>
+    <h1><span class="line"><span>Learning how</span></span> <span class="line"><span>systems work,</span></span> <span class="line"><span>then <em>building.</em></span></span></h1>
+    <p class="lead">I'm {{ site.name }}. This is where I collect my projects and write down what I learn about Linux, Windows Server, networking and programming.</p>
+    <p class="actions"><a class="btn primary" href="/projects/">View projects</a> <a class="btn" href="/blog/">Read the journal</a></p>
+  </div>
+  <figure class="terminal" aria-label="Profile summary shown in a decorative terminal style">
+    <figcaption><span class="mono-mark" aria-hidden="true">B</span><span><strong>{{ site.name }}</strong><small>{{ site.role }}</small></span></figcaption>
+<pre><code><b>bonal@portfolio</b>:<i>~</i>$ whoami
+Developer and Linux enthusiast
+
+<b>bonal@portfolio</b>:<i>~</i>$ current_focus
+Linux · Windows Server · Programming
+
+<b>bonal@portfolio</b>:<i>~</i>$ interests
+Networking · Infrastructure · Web Development · Programming Language</code></pre>
+  </figure>
+</section>
+
+<section aria-labelledby="h-projects">
+  <div class="head"><h2 id="h-projects">Selected projects</h2><a href="/projects/">All projects</a></div>
+  {{ projectList(projects.slice(0, 4), 3) }}
+</section>
+
+<section aria-labelledby="h-skills">
+  <div class="head"><h2 id="h-skills">Technical skills</h2><a href="/skills/">Skills in detail</a></div>
+  <dl class="skillrows">
+    {% for s in skills %}<div class="reveal"><dt>{{ s.group }}</dt><dd>{{ s.items | join(" · ") }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<section aria-labelledby="h-blog">
+  <div class="head"><h2 id="h-blog">Latest from the journal</h2><a href="/blog/">All articles</a></div>
+  {{ postList(collections.posts.slice(0, 3)) }}
+</section>
+
+<section class="cta reveal">
+  <h2>See the code, or say hello.</h2>
+  <p class="actions"><a class="btn primary" href="{{ site.github }}">GitHub profile</a> <a class="btn" href="/contact/">Contact me</a></p>
+</section>

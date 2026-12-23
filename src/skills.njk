@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Skills
+description: Tools and topics Bonal has used or studied.
+---
+<header class="page"><p class="meta">Skills</p><h1>What I've used and what I'm studying.</h1>
+<p class="lead">No scores or percentage bars. Project evidence will be linked as case studies are written.</p></header>
+<div class="case">
+{% for s in skills %}
+  <section class="reveal"><h2>{{ s.group }}</h2><div><p class="muted">{{ s.note }}</p><p class="tags">{% for i in s.items %}<span>{{ i }}</span>{% endfor %}</p></div></section>
+{% endfor %}
+</div>

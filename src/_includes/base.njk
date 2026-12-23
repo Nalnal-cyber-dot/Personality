@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ site.lang }}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = (title + " · " + site.name) if title else (site.name + " · " + site.role) %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  {% if site.url %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url | url }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | url }}">
+  <meta property="og:image" content="{{ site.url }}{{ '/assets/img/og.png' | url }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/">{{ site.name }}<span aria-hidden="true">_</span></a>
+      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        {% for n in site.nav %}
+        <a href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% elif n.url != "/" and (page.url or "").startsWith(n.url) %} aria-current="true"{% endif %}>{{ n.label }}</a>
+        {% endfor %}
+      </nav>
+      <button class="btn theme" type="button" aria-label="Switch colour theme">Theme</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">{{ content | safe }}</main>
+  <footer class="wrap foot">
+    <span>{{ site.name }} · {{ site.role }}</span>
+    <a href="{{ site.github }}">GitHub</a>
+  </footer>
+</body>
+</html>

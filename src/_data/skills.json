@@ -1,0 +1,10 @@
+[
+ {"group":"Operating Systems & Linux","note":"A major technical interest.","items":["Linux operating systems","Command line (learning)","Linux from scratch","Arch Linux","Ubuntu","Kali Linux","Fedora","Artix Linux","Debian","Linux Mint","openSUSE"]},
+ {"group":"Windows Server & Administration","note":"Practical work completed.","items":["Windows Server","Active Directory Domain Services","Group Policy","AppLocker","Web Server role(IIS)","File Server role","DHCP Server role","DNS Server role"]},
+ {"group":"Networking","note":"Basic-to-intermediate, by self-assessment.","items":["Networking fundamentals","Developing troubleshooting skills","Routers and switches","TCP/IP","Subnetting","VLANs","Routing protocols (OSPF, EIGRP, RIP)","Network security basics"]},
+ {"group":"Programming","note":"Learning and project areas.","items":["Python","VB.NET","HTML","CSS","JavaScript","PHP","MySQL","PostrgeSQL","Developing troubleshooting skills"]},
+ {"group":"Web Development & CMS","note":"Used or learned.","items":["WampServer (local development)","WordPress","Joomla","Wix"]},
+ {"group":"Monitoring","note":"Used in a Linux server project.","items":["Zabbix"]},
+ {"group":"Design & Productivity Tools","note":"Practical familiarity.","items":["Adobe Photoshop","Canva","AI tools", "Adobe Illustrator"]},
+ {"group":"Microsoft Office","note":"Word, Excel, PowerPoint, Access","items":["Microsoft Word","Microsoft Excel","Microsoft PowerPoint","Microsoft Access"]}
+]

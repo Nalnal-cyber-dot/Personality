@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+{% from "macros.njk" import postList %}
+<article>
+  <header class="page"><p class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | readable }}</time> · <a href="/blog/category/{{ category | slugify }}/">{{ category }}</a></p>
+  <h1 class="long">{{ title }}</h1><p class="lead">{{ summary }}</p></header>
+  {% if sample %}<p class="notice">Placeholder content. This sample only shows post formatting and does not describe real experience.</p>{% endif %}
+  <nav class="toc" aria-label="Table of contents" hidden><h2>Contents</h2><ol></ol></nav>
+  <div class="prose">{{ content | safe }}</div>
+</article>
+<section aria-labelledby="h-rel"><div class="head"><h2 id="h-rel">Related posts</h2></div>{{ postList(collections.posts | related(page.url, category)) }}</section>

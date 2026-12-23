@@ -1,0 +1,26 @@
+---
+layout: base.njk
+pagination: { data: projects, size: 1, alias: project, addAllPagesToCollections: true }
+permalink: "/projects/{{ project.slug }}/"
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.title }}: case study by Bonal."
+---
+<header class="page"><p class="meta"><a href="/projects/">Projects</a> / {{ project.status }}</p><h1 class="long">{{ project.title }}</h1>
+<p class="lead">{{ project.summary }}</p></header>
+<div class="case">
+  {% for row in [["Overview", project.overview], ["Project status", project.status], ["Objective and problem", project.objective], ["Technologies and tools", project.technologies | join(", ")], ["My role and contribution", project.role], ["Architecture and workflow", project.workflow], ["Implementation", project.implementation], ["Challenges and troubleshooting", project.challenges], ["Results", project.results], ["What I learned", project.learned]] %}
+  <section><h2>{{ row[0] }}</h2><p{% if not row[1] %} class="placeholder"{% endif %}>{{ row[1] or "Details coming soon." }}</p></section>
+  {% endfor %}
+  <section><h2>Screenshots and diagrams</h2><div>
+    {% for s in project.screenshots %}<figure><img src="{{ s.src }}" alt="{{ s.alt }}" loading="lazy"><figcaption>{{ s.alt }}</figcaption></figure>
+    {% else %}<p class="placeholder">Screenshots coming soon.</p>{% endfor %}
+  </div></section>
+  <section><h2>Links</h2><div>
+    {% if project.repo %}<p><a href="{{ project.repo }}">GitHub repository</a></p>{% endif %}
+    {% if project.demo %}<p><a href="{{ project.demo }}">Demonstration</a></p>{% endif %}
+    {% if project.reference %}<p>Recreation based on a <a href="{{ project.reference }}">SourceCodester reference project</a>. The original system is not my work.</p>{% endif %}
+    {% if not project.repo and not project.demo %}<p class="placeholder">Repository and demo links coming soon.</p>{% endif %}
+  </div></section>
+  <details><summary>Technical documentation</summary><p{% if not project.documentation %} class="placeholder"{% endif %}>{{ project.documentation or "Details coming soon." }}</p></details>
+</div>

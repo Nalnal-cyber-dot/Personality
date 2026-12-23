@@ -1,0 +1,10 @@
+---
+layout: base.njk
+title: Blog
+description: Technical journal by Bonal.
+permalink: /blog/
+---
+{% from "macros.njk" import postList %}
+<header class="page"><p class="meta">Blog</p><h1>Technical journal.</h1></header>
+<nav class="cats" aria-label="Categories">{% for c in site.categories %}<a href="/blog/category/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</nav>
+{{ postList(collections.posts) }}

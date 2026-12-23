@@ -1,0 +1,9 @@
+---
+layout: base.njk
+pagination: { data: site.categories, size: 1, alias: category, addAllPagesToCollections: true }
+permalink: "/blog/category/{{ category | slugify }}/"
+eleventyComputed: { title: "{{ category }} articles" }
+---
+{% from "macros.njk" import postList %}
+<header class="page"><p class="meta"><a href="/blog/">Blog</a> / Category</p><h1>{{ category }}</h1></header>
+{{ postList(collections.posts | inCategory(category)) }}
